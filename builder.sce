@@ -42,6 +42,9 @@ function builder_main()
 
 endfunction 
 // =============================================================================
+if getos() == "Windows"
+    setenv("IFORT_COMPILER23", "");
+end
 builder_main();
 clear builder_main;
 // =============================================================================
