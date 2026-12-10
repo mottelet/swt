@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ * Scilab Wavelet Toolbox (SWT)
+ * Copyright (C) 2026 - UTC - Stéphane Mottelet
+ *
+ * This file is distributed under the same license as the SWT toolbox.
+ -->
+<refentry version="5.0-subset Scilab" xml:id="swt_toolbox" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>Wavelet Toolbox</refname>
+    <refpurpose>Overview of the Scilab Wavelet Toolbox (SWT)</refpurpose>
+  </refnamediv>
+
+  <refsection>
+    <title>Description</title>
+    <para>
+      SWT provides discrete, stationary and continuous wavelet transforms
+      for Scilab, together with wavelet filter banks and denoising tools.
+      Its function names and calling sequences follow the Matlab Wavelet
+      Toolbox.
+    </para>
+    <para>
+      The functions are grouped as follows:
+    </para>
+    <itemizedlist>
+      <listitem>
+        <para>
+          <emphasis role="bold">Discrete wavelet analysis</emphasis>:
+          transforms in 1-D, 2-D and 3-D
+          (<link linkend="dwt">dwt</link>, <link linkend="idwt">idwt</link>,
+          <link linkend="dwt2">dwt2</link>, <link linkend="dwt3">dwt3</link>),
+          multilevel decomposition and reconstruction
+          (<link linkend="wavedec">wavedec</link>,
+          <link linkend="waverec">waverec</link>,
+          <link linkend="wavedec2">wavedec2</link>,
+          <link linkend="waverec2">waverec2</link>),
+          the stationary transform
+          (<link linkend="swt">swt</link>, <link linkend="iswt">iswt</link>),
+          the dual-tree complex transform
+          (<link linkend="dualtree">dualtree</link>,
+          <link linkend="cplxdual2D">cplxdual2D</link>),
+          and the signal extension modes
+          (<link linkend="dwtmode">dwtmode</link>).
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <emphasis role="bold">Continuous wavelet analysis</emphasis>:
+          <link linkend="cwt">cwt</link> and
+          <link linkend="cwtplot">cwtplot</link>.
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <emphasis role="bold">Orthogonal and biorthogonal wavelets</emphasis>:
+          filters of the Daubechies, Coiflet, Symlet and biorthogonal B-spline
+          families (<link linkend="wfilters">wfilters</link>,
+          <link linkend="dbwavf">dbwavf</link>,
+          <link linkend="biorwavf">biorwavf</link>) and
+          wavelet functions (<link linkend="wavefun">wavefun</link>).
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <emphasis role="bold">Real and complex wavelets</emphasis>:
+          Morlet, Mexican hat, Gaussian, complex Morlet, Shannon and other
+          wavelets (<link linkend="morlet">morlet</link>,
+          <link linkend="mexihat">mexihat</link>,
+          <link linkend="cmorwavf">cmorwavf</link>), and the
+          scale-to-frequency conversion
+          (<link linkend="scal2frq">scal2frq</link>).
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          <emphasis role="bold">Denoising</emphasis>:
+          thresholding and denoising of signals and images
+          (<link linkend="wden">wden</link>,
+          <link linkend="wdencmp">wdencmp</link>,
+          <link linkend="wthresh">wthresh</link>,
+          <link linkend="thselect">thselect</link>).
+        </para>
+      </listitem>
+    </itemizedlist>
+    <para>
+      <link linkend="waveletfamilies">waveletfamilies</link> lists the
+      available wavelet names. Demonstrations are available in the
+      <literal>demo_gui()</literal> window, under "Wavelet Toolbox".
+    </para>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+    <programlisting role="example"><![CDATA[
+// One-level decomposition and perfect reconstruction of a noisy sine
+x = sin(2*%pi*(0:255)/64) + 0.1*rand(1, 256, "normal");
+[cA, cD] = dwt(x, "db4");
+y = idwt(cA, cD, "db4", length(x));
+max(abs(x - y))
+ ]]></programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+    <simplelist type="vert">
+      <member>Roger Liu, principal author</member>
+      <member>Isaac Zhi, co-author</member>
+      <member>Holger Nahrstaedt, 2010 - 2015</member>
+      <member>Bob Strunz (University of Limerick, Ireland), Daubechies wavelet coefficients db2 - db50</member>
+      <member>Stéphane Mottelet, ports to Scilab 6.x, 2025 and 2027</member>
+    </simplelist>
+  </refsection>
+</refentry>
