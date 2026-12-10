@@ -35,14 +35,14 @@ clear verbose_mode;
 // =============================================================================
 if or(getscilabmode() == ["NW";"STD"]) then
 	mprintf(", help");
-	path_addchapter = pathconvert(root_tlbx+"/jar");
+	path_addchapter = pathconvert(root_tlbx+"/help");
 	if ( isdir(path_addchapter) <> [] ) then
 		add_help_chapter("Wavelet Toolbox", path_addchapter, %F);
 		clear add_help_chapter;
 		clear path_addchapter;
 	end
 end
-// Load demos
+// Load demohelp
 // =============================================================================
 if or(getscilabmode() == ["NW";"STD"]) then
 	mprintf(", demos");
